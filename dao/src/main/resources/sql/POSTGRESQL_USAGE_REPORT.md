@@ -5,7 +5,7 @@ Bu rapor, ThingsBoard sunucusunun PostgreSQL’i nasıl kullandığını, hangi 
 ## Genel Mimari
 - Varsayılan SQL kurulumunda tüm varlık verisi (tenant, kullanıcı, cihaz, dashboard vb.) PostgreSQL’de tutulur.
 - Zaman serisi için iki mod vardır:
-  - **standart PostgreSQL**: `schema-ts-psql.sql` ile aralığa göre bölümlemeli (`PARTITION BY RANGE(ts)`) `ts_kv`.
+  - **standard PostgreSQL**: `schema-ts-psql.sql` ile aralığa göre bölümlemeli (`PARTITION BY RANGE(ts)`) `ts_kv`.
   - **TimescaleDB**: `schema-timescale.sql` + `create_hypertable` (bkz. `TimescaleTsDatabaseSchemaService`). Böylece `ts_kv` hypertable olur ve dilim süresi `sql.timescale.chunk_time_interval` ile ayarlanır.
 - Docker `.env` örneklerinde `DATABASE=postgres` veya `hybrid` seçimiyle yalnız PostgreSQL ya da PostgreSQL + Cassandra zaman serisi kombinasyonu yapılabilir.
 
@@ -36,7 +36,7 @@ Bu rapor, ThingsBoard sunucusunun PostgreSQL’i nasıl kullandığını, hangi 
 ## PostgreSQL’e Özgü Optimizasyonlar
 - Ek indeksler `schema-entities-idx-psql-addon.sql` ile debug/event tablolarında (`rule_node_debug_event`, `rule_chain_debug_event`, `stats_event`, `lc_event`, `error_event`, `cf_debug_event`) zaman damgası DESC + NULLS LAST kombinasyonu tanımlanır; en son olay sorgularını hızlandırır.
 - `ThingsboardPostgreSQLDialect` (`dao/.../ThingsboardPostgreSQLDialect.java`) Hibernate’e `ilike(arg1, arg2)` fonksiyon kalıbı ekler. `thingsboard.yml` içinde `spring.jpa.properties.hibernate.jdbc.lob.non_contextual_creation=true` ve `hibernate.dialect=org.thingsboard.server.dao.ThingsboardPostgreSQLDialect` ile etkinleştirilir.
-- Büyük metin/sözlük alanları `varchar(10000000)` veya `jsonb` kullanılarak saklanır; binary OTA verileri `oid` ile tutulur.
+- Şema büyük metin/sözlük alanlarını `varchar(10000000)` veya `jsonb` olarak tanımlar (mevcut SQL dosyalarındaki haliyle); binary OTA verileri `oid` ile tutulur.
 
 ## İşleme Akışı (Özet)
 1. **Varlık meta verisi** REST/GRPC katmanında oluşturulur; DAO katmanı `schema-entities.sql` tablolara yazar, ilişkiler `relation` ile bağlanır.
