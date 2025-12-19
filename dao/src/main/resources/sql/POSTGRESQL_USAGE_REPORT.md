@@ -29,8 +29,8 @@ Bu rapor, ThingsBoard sunucusunun PostgreSQL’i nasıl kullandığını, hangi 
 - **Anahtar sözlük**: `key_dictionary` hem `attribute_kv` hem `ts_kv` için metin anahtarları tamsayı kimliğe indirger.
 
 ## Zaman Serisi İşleme
-- **ts_kv**: entity_id + key (dictionary) + zaman damgası + dört tür değerden biri (`bool_v/str_v/long_v/dbl_v/json_v`). PostgreSQL sürümü `PARTITION BY RANGE(ts)` ile günlük/aylık/yıllık alt bölümler yaratmayı destekler; varsayılan partition `ts_kv_indefinite` dir.
-- **ts_kv_latest**: Her entity/key için son değer + `version` alanı; en güncel okuma/writing çakışmalarını engellemek için `ts_kv_latest_version_seq` kullanılır.
+- **ts_kv**: entity_id + key (dictionary) + zaman damgası + beş tür değerden biri (`bool_v/str_v/long_v/dbl_v/json_v`). PostgreSQL sürümü `PARTITION BY RANGE(ts)` ile günlük/aylık/yıllık alt bölümler yaratmayı destekler; varsayılan partition `ts_kv_indefinite` dir.
+- **ts_kv_latest**: Her entity/key için son değer + `version` alanı; en güncel okuma/yazma çakışmalarını engellemek için `ts_kv_latest_version_seq` kullanılır.
 - **Temizlik/TTL**: `schema-ts-psql.sql` sistem süre-aşımı için partition düşüren `drop_partitions_by_system_ttl`, `cleanup_timeseries_by_ttl` ve cihaz/müşteri kırılımında silme yapan `delete_device_records_from_ts_kv` vb. fonksiyonları sağlar.
 - **Timescale**: `schema-timescale.sql` aynı kolon setini kurar, `create_hypertable` çağrısıyla chunk’lara bölünür ve TTL temizliği için aynı PL/pgSQL prosedürlerini içerir.
 
